@@ -8,7 +8,7 @@ class OcrTextResult(BaseModel):
 
     text: str
     clean_text: str
-    prediction: int
+    prediction: int | None  # None: 분석 불가 (no_supported_characters 등)
     label: str
     prob_non_drug: float | None = None
     prob_drug: float | None = None
@@ -73,7 +73,7 @@ class OcrTextAnalysis(BaseModel):
     """프론트엔드 응답용 OCR 텍스트 분석 결과"""
 
     ocr_text: str
-    prediction: int  # 0: 비마약, 1: 마약
+    prediction: int | None  # 0: 비마약, 1: 마약, None: 분석 불가
     ocr_text_score: float | None
     matched_terms: list[str]
     matched_intents: list[str]
