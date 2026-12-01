@@ -229,6 +229,15 @@ async def _crawl_query(
                     raise RuntimeError(
                         f"X API 치명적 오류 {resp.status_code} — 크롤링 중단"
                     )
+                # since_id가 7일 초과로 만료된 경우 since_id 없이 재시도
+                if resp.status_code == 400 and since_id and "since_id" in resp.text:
+                    logger.warning(
+                        "since_id 만료 감지, since_id 없이 재시도: %r",
+                        resp.text[:300],
+                    )
+                    since_id = None
+                    next_token = None
+                    continue
                 logger.warning(
                     "X API 비치명적 오류 status=%s body=%r — 크롤링 중단",
                     resp.status_code,
